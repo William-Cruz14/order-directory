@@ -1,0 +1,80 @@
+[project]
+name = "project-order-directory"
+version = "0.1.0"
+description = "Organizador de pasta de videos para o padrão do Jellyfin."
+authors = [
+    {name = "William Cruz",email = "cruzwilliam14@gmail.com"}
+]
+requires-python = ">=3.14,<4.0"
+dependencies = [
+    "annotated-types (==0.7.0)",
+    "certifi (==2026.4.22)",
+    "charset-normalizer (==3.4.7)",
+    "colorama (==0.4.6)",
+    "idna (==3.13)",
+    "iniconfig (==2.3.0)",
+    "packaging (==26.2)",
+    "pluggy (==1.6.0)",
+    "pydantic (==2.13.3)",
+    "pydantic-settings (==2.14.0)",
+    "pydantic-core (==2.46.3)",
+    "pygments (==2.20.0)",
+    "pytest (==9.0.3)",
+    "python-decouple (==3.8)",
+    "python-dotenv (==1.2.2)",
+    "requests (==2.33.1)",
+    "typing-inspection (==0.4.2)",
+    "typing-extensions (==4.15.0)",
+    "urllib3 (==2.6.3)",
+    "babelfish (==0.6.1)",
+    "guessit (==3.8.0)",
+    "pastel (==0.2.1)",
+    "poethepoet (==0.45.0)",
+    "python-dateutil (==2.9.0.post0)",
+    "pyyaml (==6.0.3)",
+    "rebulk (==3.2.0)",
+    "ruff (==0.15.12)",
+    "six (==1.17.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.15.12,<0.16.0)",
+    "poethepoet (>=0.45.0,<0.46.0)"
+]
+test = [
+    "pytest (>=9.0.3,<10.0.0)"
+]
+
+[tool.ruff]
+target-version = "py314"
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "RUF",
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.poe.tasks]
+install = "poetry install"
+lint = "ruff check ."
+fmt = "ruff format ."
+test = "poetry run pytest"
+ci = ["lint", "fmt", "test"]
