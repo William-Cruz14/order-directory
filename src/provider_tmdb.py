@@ -2,6 +2,7 @@ from http import HTTPStatus
 
 import requests
 from decouple import config
+from urllib.parse import quote
 
 from dto_movie import MovieResponse
 from logger import get_logger
@@ -24,8 +25,7 @@ def get_info_tmdb(title: str, year: int | None = None):
     movie_url = URL_MOVIE
 
     try:
-        query = f"{movie_url}&query={title}"
-
+        query = f"{movie_url}?query={quote(title)}&language=pt-BR"
         if year:
             query = f"{query}&year={year}"
 
@@ -50,10 +50,10 @@ def get_info_tmdb(title: str, year: int | None = None):
 
                 return MovieResponse(**items[0])
 
-    except Exception as e:
-        logger.exception(f"Ocorreu um erro na execução do script: {e}")
+    except Exception as exc:
+        logger.exception(f"Ocorreu um erro na execução do script: {exc}")
         raise
 
 
 if __name__ == "__main__":
-    print(get_info_tmdb(title="malena"))
+    print(get_info_tmdb(title="Avatar - O Caminho da Água", year=2022))

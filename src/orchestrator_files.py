@@ -83,6 +83,11 @@ class FileOrchestrator:
         try:
             src_file = Path(path_root, file_name).resolve()
             dst_dir = Path(path_root, name_directory).resolve()
+            dst_file = Path(dst_dir, file_name).resolve()
+
+            if dst_file.exists():
+                self.logger.warning(f"Arquivo {file_name} já existe na pasta {name_directory}")
+                return None
 
             self.logger.info(
                 f"Movendo o arquivo {file_name} para a pasta {name_directory}"
@@ -112,6 +117,10 @@ class FileOrchestrator:
         """
         path_root = Path(self.root)
         try:
+            if Path(path_root, new_name).exists():
+                self.logger.warning(f"Arquivo {new_name} já existe.")
+                return None
+
             self.logger.info(f"Renomeando o arquivo {file_name} para {new_name}")
             Path(path_root, file_name).rename(Path(path_root, new_name))
             file_renamed = Path(path_root, new_name).resolve()

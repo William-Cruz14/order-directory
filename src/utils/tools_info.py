@@ -14,19 +14,27 @@ def info_file(file_path: str) -> MovieResponse:
     Args:
         file_path (str): Caminho do arquivo
     Returns:
-        MovieResponse: Objeto com as informações do filme
+        info: Objeto com as informações do filme
     """
     try:
         file = pathlib.Path(file_path)
         logger.info(f"Extraindo informações do arquivo {file_path}")
-        info = guessit(file.name)
+        meta_info = guessit(file.name)
+        title = meta_info.get('title', file.stem)
 
-        if info.get('year') is not None:
-            return get_info_tmdb(info.get('title', file.stem), year=info.get('year'))
-        else:
-            return get_info_tmdb(info.get('title', file.stem))
+        if meta_info.get("alternative_title") is not None:
+            title = f"{title}{meta_info.get("alternative_title")}"
 
-
+        info_movie = get_info_tmdb(
+            title=title,
+            year=meta_info.get("year", None)
+        )
+        logger.info(f"Informações do filme {info_movie.title} extraídas com sucesso.")
+        return MovieResponse(
+            id=info_movie.id,
+            title=info_movie.title,
+            release_date=info_movie.release_date
+        )
     except Exception as exc:
         logger.error(
             f"Ocorreu um erro ao tentar extrair as informações do arquivo: {exc}")
@@ -35,6 +43,6 @@ def info_file(file_path: str) -> MovieResponse:
 
 if __name__ == "__main__":
     test_alternative = (
-        "Garfield--H264--HACKE!R-2025.mp4"
+        "Avatar O Caminho da Água 2022.mp4"
     )
     print(info_file(test_alternative))
